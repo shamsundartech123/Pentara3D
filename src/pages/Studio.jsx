@@ -1,8 +1,12 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowDown, ArrowRight, ArrowUpRight, Box, Layers3, Mail, Orbit, ScanLine } from 'lucide-react';
+import { StrictMode, useEffect, useState, lazy, Suspense } from 'react';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useSearchParams } from 'react-router-dom';
+import { ArrowDown, ArrowRight, ArrowUpRight, Box, Layers3, Mail, Orbit, ScanLine, Menu, X, Instagram } from 'lucide-react';
+import "../studio.css";
 
 const HeroScene = lazy(() => import('../components/3d/HeroScene'));
+
+const links = [['/', 'Home'], ['/products', 'Products'], ['/work', 'Our Work'], ['/contact', 'Contact']];
 
 const collections = [
   { title: 'Living Spaces', category: 'Interiors', image: '/living.jpg', description: 'Furniture, lighting, and room-scale visuals that help people picture how a space will feel.', deliverables: 'Furniture models, material studies, and interior stills.' },
@@ -175,3 +179,108 @@ export function Contact() {
 export function NotFound() {
   return <Intro label="Page not found" title="This page" highlight="isn’t here."><Link className="text-link" to="/">Back to Home <ArrowRight size={18} /></Link></Intro>;
 }
+
+function Brand() {
+  return (
+    <Link to="/" className="brand" aria-label="Pentara3D home">
+      <img src="/logo.jpg" alt="Pentara3D Logo" />
+    </Link>
+  );
+}
+
+function Header() {
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="site-header">
+      <div className="shell header-inner">
+        <Brand />
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-controls="primary-nav"
+          aria-expanded={open}
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+        <nav
+          id="primary-nav"
+          aria-label="Main navigation"
+          className={open ? 'nav open' : 'nav'}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') {
+              setOpen(false);
+              document.querySelector('.menu-toggle')?.focus();
+            }
+          }}
+        >
+          {links.map(([to, label]) => (
+            <NavLink key={to} to={to} end onClick={() => setOpen(false)}>
+              {label}
+            </NavLink>
+          ))}
+        </nav>
+        <Link className="button button-small header-cta" to="/contact">
+          Start a project <ArrowUpRight size={15} />
+        </Link>
+      </div>
+    </header>
+  );
+}
+
+function App() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const label = links.find(([url]) => url === pathname.replace(/\/$/, '') || url === pathname)?.[1];
+    document.title =
+      label === 'Home'
+        ? 'Pentara3D Studio | 3D Design & Digital Experiences'
+        : `${label ?? 'Page not found'} | Pentara3D Studio`;
+  }, [pathname]);
+
+  return (
+    <>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <Header />
+      <main id="main" key={pathname}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/products" element={<Products />} />
+          <Route path="/work" element={<Work />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <footer className="site-footer">
+        <div className="shell footer-inner">
+          <Brand />
+          <p>3D design and digital experiences.</p>
+          <div className="footer-social">
+            <a
+              href="https://www.instagram.com/pentara3d/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Pentara3D on Instagram"
+              className="social-link"
+            >
+              <Instagram size={22} />
+            </a>
+          </div>
+          <small>© {new Date().getFullYear()} Pentara3D Studio</small>
+        </div>
+      </footer>
+    </>
+  );
+}
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </StrictMode>
+);
