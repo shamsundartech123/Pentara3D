@@ -57,4 +57,6 @@ function App() {
   </>;
 }
 
-createRoot(document.getElementById('root')).render(<StrictMode><BrowserRouter><App /></BrowserRouter></StrictMode>);
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
+
+createRoot(document.getElementById('root')).render(<StrictMode><BrowserRouter basename={basename}><App /></BrowserRouter></StrictMode>);
