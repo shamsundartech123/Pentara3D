@@ -2,10 +2,10 @@
 - [x] Verify that the copilot-instructions.md file in the .github directory is created.
 
 - [x] Clarify Project Requirements
-	<!-- Ask for project type, language, and frameworks if not specified. Skip if already provided. -->
+	<!-- ReactJS multi-page application with 3D elements (Three.js/@react-three/fiber), smooth responsive design, Home, Product, Our Work, and Contact modules. -->
 
-- [x] Scaffold the Project
-	<!-- Created index.html, style.css, and script.js for the webpage. -->
+- [/] Scaffold the Project
+	<!-- Scaffolding React Vite app with React Router, Three.js, React Three Fiber, Lucide React, Framer Motion, and Tailwind CSS in '.' working directory. -->
 	<!--
 	Ensure that the previous step has been marked as completed.
 	Call project setup tool with projectType parameter.
@@ -15,8 +15,8 @@
 	Otherwise, create the project structure manually using available file creation tools.
 	-->
 
-- [x] Customize the Project
-	<!-- Added dummy product items to index.html and refined general UI elements. -->
+- [ ] Customize the Project
+	<!-- Build Home Module, Product Module (3D viewer), Our Work Module, and Contact Module with 3D visuals, high quality imagery, responsive UI, and smooth animations. -->
 	<!--
 	Verify that all previous steps have been completed successfully and you have marked the step as completed.
 	Develop a plan to modify codebase according to user requirements.

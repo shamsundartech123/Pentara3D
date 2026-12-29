@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="206" height="40" viewBox="0 0 206 40" fill="none" role="img" aria-label="Pentara3D">
+  <rect x="1" y="1" width="38" height="38" rx="11" fill="#d7ff62"/>
+  <path d="M11 28V12h9.2a6.2 6.2 0 0 1 0 12.4H16V28h-5Zm5-8h4a1.2 1.2 0 1 0 0-2.4h-4V20Z" fill="#15170d"/>
+  <path d="M26 12h3v6h-3zM25 21.2h5V28h-5z" fill="#15170d"/>
+  <text x="49" y="27" font-family="Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="-1" fill="#f4f5ed">Pentara</text>
+  <text x="128" y="27" font-family="Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="-1" fill="#d7ff62">3D</text>
+</svg>

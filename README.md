@@ -1,13 +1,14 @@
-# Quantum3D
+# Pentara3D
 
-A premium 3D design landing page built with HTML, CSS, and JavaScript.
+A premium multi-page 3D design website built with React, Three.js, and Vite.
 
 ## Files
 
-- `index.html` — main page
-- `style.css` — visual styling
-- `script.js` — smooth scrolling and form behavior
-- `logo.svg`, `living.jpg`, `gaming.jpg`, `toys.jpg`, `industry.jpg`, `QUANTUM 3D.png` — site assets
+- `src/main.jsx` — React app entry and shared navigation
+- `src/pages/Studio.jsx` — Home, Products, Our Work, and Contact pages
+- `src/studio.css` — responsive site styling
+- `src/components/3d/HeroScene.jsx` — interactive Three.js hero scene
+- `public/logo.svg`, `public/living.jpg`, `public/gaming.jpg`, `public/toys.jpg`, `public/industry.jpg` — site assets
 
 ## Deploy Options
 
@@ -17,7 +18,7 @@ A premium 3D design landing page built with HTML, CSS, and JavaScript.
    ```powershell
    git init
    git add .
-   git commit -m "Initial Quantum3D site"
+   git commit -m "Initial Pentara3D site"
    git branch -M main
    git remote add origin https://github.com/<your-username>/<repo-name>.git
    git push -u origin main
@@ -39,7 +40,7 @@ A premium 3D design landing page built with HTML, CSS, and JavaScript.
 
 ## Contact form
 
-The contact form is configured to submit to `shamsundarprince@gmail.com` via FormSubmit.
+The contact form opens an email draft addressed to `pentara3d@gmail.com`.
 
 ## Notes
 
